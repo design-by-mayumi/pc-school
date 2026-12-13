@@ -654,6 +654,11 @@ small {
   }
 }
 
+@media screen and (max-width: 768px), screen and (pointer: coarse) {
+  body, button, input, select, textarea {
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", Meiryo, sans-serif;
+  }
+}
 @media screen and (max-width: 768px) {
   .main-wrapper {
     position: absolute;
@@ -677,4 +682,30 @@ small {
     right: 12px;
     font-size: 1rem;
   }
+}
+
+.teacher-slider { display: none; }
+@media (max-width: 768px), (pointer: coarse) {
+  .teacher-line.with-slider { scrollbar-width: none; margin-bottom: 0; }
+  .teacher-line.with-slider::-webkit-scrollbar { display: none; }
+  .teacher-slider:not([hidden]) {
+    display: block;
+    appearance: none;
+    -webkit-appearance: none;
+    width: calc(100% - 3.5rem);
+    height: 44px;
+    margin: 0 auto 1rem;
+    padding: 0;
+    border: 0;
+    background: linear-gradient(white,white) center / 100% 8px no-repeat;
+    cursor: pointer;
+  }
+  .teacher-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 72px; height: 10px; border-radius: 6px; background: #a2e9ad;
+  }
+  .teacher-slider::-moz-range-thumb {
+    width: 72px; height: 10px; border: 0; border-radius: 6px; background: #a2e9ad;
+  }
+  .teacher-slider::-moz-range-track { background: transparent; }
 }
